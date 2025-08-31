@@ -39,12 +39,12 @@ In this project, we implemented a smart contract that takes care of the swap pro
 Alice has 100 Dog Tokens, and she wants to exchange them with someone for 20 Cat Tokens. So she uses the smart contract we designed to achieve her goal.
 Bob has 20 Cat Tokens. He noticed the contract and considers it fair. So he uses the smart contract to trade with Alice.
 
-Before the exchange happens, we have to set up Alice and Bob's wallets, tokens etc. See [before function](tests/swap.test.fs#L33-L80) in unit test.
+Before the exchange happens, we have to set up Alice and Bob's wallets, tokens etc. See [before function](tests/swap.test.ts#L33-L80) in unit test.
 Much code is needed to properly build two types of Mint, two wallets, and mint tokens to Alice and Bob. Several helpers inside the [test folder](tests) are crafted for setup.
 
 ### Step 1 - Alice puts 100 Dog Tokens into a vault managed by swap program
 
-Suppose we have deployed the on-chain program, which is [code](programs/swap/lib.rs) written in Rust. In step 1, Alice will invoke the [MakeOffer](programs/swap/lib.rs#L18-L26) instruction.
+Suppose we have deployed the on-chain program, which is [code](programs/swap/src/lib.rs) written in Rust. In step 1, Alice will invoke the [MakeOffer](programs/swap/src/lib.rs#L18-L26) instruction.
 
 During this instruction, the swap program will create a PDA account (we name it as `offer_pda`) and a `vault` account, and set the `vault` account's authority to `offer_pda`. After this has been done, Alice's 100 Dog Tokens are transferred into `vault` using [transfer_checked](https://docs.rs/anchor-spl/latest/anchor_spl/token/fn.transfer_checked.html).
 
@@ -52,9 +52,9 @@ During this instruction, the swap program will create a PDA account (we name it 
 
 ### Step 2 - Bob sends 20 Cat Tokens to Alice, and takes 100 Dog Tokens from vault
 
-After Alice invoked the [MakeOffer](programs/swap/lib.rs#L18-L26) instruction, Bob will invoke the [TakeOffer](programs/swap/lib.rs#L28-L32) instruction.
+After Alice invoked the [MakeOffer](programs/swap/src/lib.rs#L18-L26) instruction, Bob will invoke the [TakeOffer](programs/swap/src/lib.rs#L28-L32) instruction.
 
-During the [TakeOffer](programs/swap/lib.rs#L28-L32) instruction, the swap program will do 3 jobs.
+During the [TakeOffer](programs/swap/src/lib.rs#L28-L32) instruction, the swap program will do 3 jobs.
 
 First, the swap program will transfer Bob's Cat Tokens to Alice, using [transfer_checked](https://docs.rs/anchor-spl/latest/anchor_spl/token/fn.transfer_checked.html) CPI.
 
